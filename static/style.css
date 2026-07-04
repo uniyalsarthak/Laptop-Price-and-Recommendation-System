@@ -1,0 +1,298 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+}
+
+.container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+}
+
+.card{
+
+    width:100%;
+
+    max-width:1100px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+    color:white;
+}
+
+h1{
+
+    text-align:center;
+
+    margin-bottom:8px;
+
+    font-size:34px;
+
+    font-weight:700;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#dbeafe;
+
+    margin-bottom:35px;
+
+    font-size:15px;
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:22px;
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.input-group label{
+
+    margin-bottom:8px;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    color:#f8fafc;
+}
+
+.input-group input,
+
+.input-group select{
+
+    padding:13px 15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.input-group input::placeholder{
+
+    color:#d1d5db;
+}
+
+.input-group input:focus,
+
+.input-group select:focus{
+
+    background:rgba(255,255,255,.22);
+
+    border:1px solid #60a5fa;
+}
+
+select option{
+
+    color:black;
+}
+
+button{
+
+    margin-top:35px;
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#38bdf8;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#0ea5e9;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(14,165,233,.45);
+}
+
+.result{
+
+    margin-top:35px;
+
+    background:rgba(255,255,255,.1);
+
+    border-radius:15px;
+
+    padding:25px;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.result h2{
+
+    color:#cbd5e1;
+
+    font-size:20px;
+
+    margin-bottom:10px;
+}
+
+.result h1{
+
+    color:#facc15;
+
+    font-size:42px;
+
+    font-weight:700;
+}
+
+#recommendations{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:20px;
+}
+
+.recommend-card{
+
+    background:rgba(255,255,255,.12);
+
+    border-radius:15px;
+
+    padding:20px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.recommend-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.recommend-card h3{
+
+    margin-bottom:10px;
+
+    color:#f8fafc;
+
+    font-size:20px;
+}
+
+.recommend-card p{
+
+    margin:6px 0;
+
+    color:#e2e8f0;
+
+    font-size:14px;
+}
+
+.similarity{
+
+    margin-top:12px;
+
+    font-weight:600;
+
+    color:#22c55e;
+
+    font-size:16px;
+}
+
+@media(max-width:768px){
+
+    .card{
+
+        padding:25px;
+    }
+
+    h1{
+
+        font-size:28px;
+    }
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    button{
+
+        font-size:16px;
+    }
+
+    .result h1{
+
+        font-size:34px;
+    }
+}
