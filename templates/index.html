@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Prediction & Recommendation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>💻 Laptop Price Prediction</h1>
+
+        <p class="subtitle">
+            Predict laptop prices and get similar laptop recommendations.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Company</label>
+                <select id="company">
+                    <option>Apple</option>
+                    <option>Dell</option>
+                    <option>HP</option>
+                    <option>Lenovo</option>
+                    <option>Asus</option>
+                    <option>Acer</option>
+                    <option>MSI</option>
+                    <option>Toshiba</option>
+                    <option>Samsung</option>
+                    <option>Huawei</option>
+                    <option>LG</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Laptop Type</label>
+                <select id="typename">
+                    <option>Ultrabook</option>
+                    <option>Notebook</option>
+                    <option>Gaming</option>
+                    <option>2 in 1 Convertible</option>
+                    <option>Workstation</option>
+                    <option>Netbook</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Screen Size (Inches)</label>
+
+                <select id="inches">
+                    <option>10.1</option>
+                    <option>11.6</option>
+                    <option>12.0</option>
+                    <option>12.3</option>
+                    <option>12.5</option>
+                    <option>13.0</option>
+                    <option>13.3</option>
+                    <option>13.5</option>
+                    <option>14.0</option>
+                    <option>15.0</option>
+                    <option selected>15.6</option>
+                    <option>17.0</option>
+                    <option>17.3</option>
+                    <option>18.4</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Resolution</label>
+                <select id="resolution">
+                    <option>1366x768</option>
+                    <option>1600x900</option>
+                    <option>1920x1080</option>
+                    <option>2560x1440</option>
+                    <option>2560x1600</option>
+                    <option>2880x1800</option>
+                    <option>3200x1800</option>
+                    <option>3840x2160</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>RAM (GB)</label>
+
+                <select id="ram">
+                    <option>2</option>
+                    <option>4</option>
+                    <option selected>8</option>
+                    <option>12</option>
+                    <option>16</option>
+                    <option>24</option>
+                    <option>32</option>
+                    <option>64</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>SSD (GB)</label>
+
+                <select id="ssd">
+                    <option>0</option>
+                    <option>8</option>
+                    <option>16</option>
+                    <option>32</option>
+                    <option>64</option>
+                    <option>128</option>
+                    <option selected>256</option>
+                    <option>512</option>
+                    <option>1024</option>
+                    <option>2048</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>HDD (GB)</label>
+
+                <select id="hdd">
+                    <option selected>0</option>
+                    <option>128</option>
+                    <option>256</option>
+                    <option>500</option>
+                    <option>512</option>
+                    <option>1000</option>
+                    <option>2000</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Weight (kg)</label>
+
+                <select id="weight">
+                    <option>0.69</option>
+                    <option>0.92</option>
+                    <option selected>1.00</option>
+                    <option>1.20</option>
+                    <option>1.30</option>
+                    <option>1.37</option>
+                    <option>1.50</option>
+                    <option>1.80</option>
+                    <option>2.00</option>
+                    <option>2.20</option>
+                    <option>2.50</option>
+                    <option>2.80</option>
+                    <option>3.00</option>
+                    <option>3.50</option>
+                    <option>4.00</option>
+                    <option>4.42</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Touchscreen</label>
+                <select id="touchscreen">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>IPS Display</label>
+                <select id="ips">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>CPU</label>
+                <select id="cpu">
+                    <option>Intel Core i3</option>
+                    <option>Intel Core i5</option>
+                    <option>Intel Core i7</option>
+                    <option>AMD</option>
+                    <option>Intel Celeron</option>
+                    <option>Intel Pentium</option>
+                    <option>Other Intel</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>GPU</label>
+                <select id="gpu">
+                    <option>Intel</option>
+                    <option>Nvidia</option>
+                    <option>AMD</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Operating System</label>
+                <select id="os">
+                    <option>Windows</option>
+                    <option>Mac</option>
+                    <option>Linux</option>
+                    <option>Chrome OS</option>
+                    <option>Android</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button id="predictBtn">Predict Price</button>
+
+        <div class="result">
+
+            <h2>Predicted Price</h2>
+
+            <h1 id="price">₹ --</h1>
+
+        </div>
+
+        <div id="recommendations">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
