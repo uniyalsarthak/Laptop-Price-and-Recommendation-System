@@ -4,230 +4,403 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laptop Price Prediction & Recommendation</title>
+    <meta name="description"
+        content="Estimate laptop prices from real market data and find similar machines with a machine learning recommendation engine.">
+    <title>Laptop Price Prediction &amp; Recommendation</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7a4f'/%3E%3Cpath d='M20 21h24v16H20z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16 42h32' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<div class="container">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/" aria-label="Laptop price prediction home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4.5" y="4.5" width="15" height="10.5" rx="1.8"></rect>
+                        <path d="M2.5 18.5h19"></path>
+                    </svg>
+                </span>
+                <span class="brand-name">Laptop Price AI</span>
+            </a>
+            <span class="topbar-note">Price prediction &amp; recommendations</span>
+        </div>
+    </header>
 
-    <div class="card">
+    <main class="page">
 
-        <h1>💻 Laptop Price Prediction</h1>
-
-        <p class="subtitle">
-            Predict laptop prices and get similar laptop recommendations.
-        </p>
-
-        <div class="form-grid">
-
-            <div class="input-group">
-                <label>Company</label>
-                <select id="company">
-                    <option>Apple</option>
-                    <option>Dell</option>
-                    <option>HP</option>
-                    <option>Lenovo</option>
-                    <option>Asus</option>
-                    <option>Acer</option>
-                    <option>MSI</option>
-                    <option>Toshiba</option>
-                    <option>Samsung</option>
-                    <option>Huawei</option>
-                    <option>LG</option>
-                </select>
+        <section class="intro">
+            <h1>Laptop price <span>prediction</span> &amp; recommendation</h1>
+            <p>
+                Enter the specs you are considering. We will estimate the market price and show
+                similar laptops from the catalogue.
+            </p>
+            <div class="intro-meta">
+                <span><strong>1,303</strong> laptops analysed</span>
+                <span><strong>11</strong> brands supported</span>
+                <span><strong>XGBoost</strong> model</span>
             </div>
+        </section>
 
-            <div class="input-group">
-                <label>Laptop Type</label>
-                <select id="typename">
-                    <option>Ultrabook</option>
-                    <option>Notebook</option>
-                    <option>Gaming</option>
-                    <option>2 in 1 Convertible</option>
-                    <option>Workstation</option>
-                    <option>Netbook</option>
-                </select>
-            </div>
+        <div class="workspace">
 
-            <div class="input-group">
-                <label>Screen Size (Inches)</label>
+            <form class="config-panel" id="configForm" novalidate>
 
-                <select id="inches">
-                    <option>10.1</option>
-                    <option>11.6</option>
-                    <option>12.0</option>
-                    <option>12.3</option>
-                    <option>12.5</option>
-                    <option>13.0</option>
-                    <option>13.3</option>
-                    <option>13.5</option>
-                    <option>14.0</option>
-                    <option>15.0</option>
-                    <option selected>15.6</option>
-                    <option>17.0</option>
-                    <option>17.3</option>
-                    <option>18.4</option>
-                </select>
-            </div>
+                <div class="panel-head">
+                    <div>
+                        <h2>Laptop configuration</h2>
+                        <p>Choose the specifications below.</p>
+                    </div>
+                    <button type="button" class="ghost-btn" id="resetBtn">Reset</button>
+                </div>
 
-            <div class="input-group">
-                <label>Resolution</label>
-                <select id="resolution">
-                    <option>1366x768</option>
-                    <option>1600x900</option>
-                    <option>1920x1080</option>
-                    <option>2560x1440</option>
-                    <option>2560x1600</option>
-                    <option>2880x1800</option>
-                    <option>3200x1800</option>
-                    <option>3840x2160</option>
-                </select>
-            </div>
+                <div class="preset-row" role="group" aria-label="Quick start presets">
+                    <span class="preset-label">Presets</span>
+                    <button type="button" class="preset" data-preset="student">Student</button>
+                    <button type="button" class="preset" data-preset="gaming">Gaming</button>
+                    <button type="button" class="preset" data-preset="ultrabook">Ultrabook</button>
+                    <button type="button" class="preset" data-preset="creator">Creator</button>
+                </div>
 
-            <div class="input-group">
-                <label>RAM (GB)</label>
+                <fieldset class="form-section">
+                    <legend>Brand &amp; chassis</legend>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="company">Brand</label>
+                            <div class="select-wrap">
+                                <select id="company">
+                                    <option>Apple</option>
+                                    <option>Dell</option>
+                                    <option>HP</option>
+                                    <option>Lenovo</option>
+                                    <option>Asus</option>
+                                    <option>Acer</option>
+                                    <option>MSI</option>
+                                    <option>Toshiba</option>
+                                    <option>Samsung</option>
+                                    <option>Huawei</option>
+                                    <option>LG</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-                <select id="ram">
-                    <option>2</option>
-                    <option>4</option>
-                    <option selected>8</option>
-                    <option>12</option>
-                    <option>16</option>
-                    <option>24</option>
-                    <option>32</option>
-                    <option>64</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="weight">Weight (kg)</label>
+                            <div class="select-wrap">
+                                <select id="weight">
+                                    <option>0.69</option>
+                                    <option>0.92</option>
+                                    <option selected>1.00</option>
+                                    <option>1.20</option>
+                                    <option>1.30</option>
+                                    <option>1.37</option>
+                                    <option>1.50</option>
+                                    <option>1.80</option>
+                                    <option>2.00</option>
+                                    <option>2.20</option>
+                                    <option>2.50</option>
+                                    <option>2.80</option>
+                                    <option>3.00</option>
+                                    <option>3.50</option>
+                                    <option>4.00</option>
+                                    <option>4.42</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <div class="input-group">
-                <label>SSD (GB)</label>
+                <fieldset class="form-section">
+                    <legend>Display</legend>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="inches">Screen size (inches)</label>
+                            <div class="select-wrap">
+                                <select id="inches">
+                                    <option>10.1</option>
+                                    <option>11.6</option>
+                                    <option>12.0</option>
+                                    <option>12.3</option>
+                                    <option>12.5</option>
+                                    <option>13.0</option>
+                                    <option>13.3</option>
+                                    <option>13.5</option>
+                                    <option>14.0</option>
+                                    <option>15.0</option>
+                                    <option selected>15.6</option>
+                                    <option>17.0</option>
+                                    <option>17.3</option>
+                                    <option>18.4</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-                <select id="ssd">
-                    <option>0</option>
-                    <option>8</option>
-                    <option>16</option>
-                    <option>32</option>
-                    <option>64</option>
-                    <option>128</option>
-                    <option selected>256</option>
-                    <option>512</option>
-                    <option>1024</option>
-                    <option>2048</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="resolution">Resolution</label>
+                            <div class="select-wrap">
+                                <select id="resolution">
+                                    <option>1366x768</option>
+                                    <option>1600x900</option>
+                                    <option>1920x1080</option>
+                                    <option>2560x1440</option>
+                                    <option>2560x1600</option>
+                                    <option>2880x1800</option>
+                                    <option>3200x1800</option>
+                                    <option>3840x2160</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                            <span class="field-hint" id="ppiHint">≈ 141 PPI</span>
+                        </div>
 
-            <div class="input-group">
-                <label>HDD (GB)</label>
+                        <div class="input-group">
+                            <label for="touchscreen">Touchscreen</label>
+                            <div class="select-wrap">
+                                <select id="touchscreen">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-                <select id="hdd">
-                    <option selected>0</option>
-                    <option>128</option>
-                    <option>256</option>
-                    <option>500</option>
-                    <option>512</option>
-                    <option>1000</option>
-                    <option>2000</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="ips">IPS display</label>
+                            <div class="select-wrap">
+                                <select id="ips">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <div class="input-group">
-                <label>Weight (kg)</label>
+                <fieldset class="form-section">
+                    <legend>Performance</legend>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="cpu">Processor</label>
+                            <div class="select-wrap">
+                                <select id="cpu">
+                                    <option>Intel Core i3</option>
+                                    <option>Intel Core i5</option>
+                                    <option>Intel Core i7</option>
+                                    <option>AMD</option>
+                                    <option>Intel Celeron</option>
+                                    <option>Intel Pentium</option>
+                                    <option>Other Intel</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-                <select id="weight">
-                    <option>0.69</option>
-                    <option>0.92</option>
-                    <option selected>1.00</option>
-                    <option>1.20</option>
-                    <option>1.30</option>
-                    <option>1.37</option>
-                    <option>1.50</option>
-                    <option>1.80</option>
-                    <option>2.00</option>
-                    <option>2.20</option>
-                    <option>2.50</option>
-                    <option>2.80</option>
-                    <option>3.00</option>
-                    <option>3.50</option>
-                    <option>4.00</option>
-                    <option>4.42</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="gpu">Graphics</label>
+                            <div class="select-wrap">
+                                <select id="gpu">
+                                    <option>Intel</option>
+                                    <option>Nvidia</option>
+                                    <option>AMD</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-            <div class="input-group">
-                <label>Touchscreen</label>
-                <select id="touchscreen">
-                    <option value="0">No</option>
-                    <option value="1">Yes</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="ram">RAM (GB)</label>
+                            <div class="select-wrap">
+                                <select id="ram">
+                                    <option>2</option>
+                                    <option>4</option>
+                                    <option selected>8</option>
+                                    <option>12</option>
+                                    <option>16</option>
+                                    <option>24</option>
+                                    <option>32</option>
+                                    <option>64</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-            <div class="input-group">
-                <label>IPS Display</label>
-                <select id="ips">
-                    <option value="0">No</option>
-                    <option value="1">Yes</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="os">Operating system</label>
+                            <div class="select-wrap">
+                                <select id="os">
+                                    <option>Windows</option>
+                                    <option>Mac</option>
+                                    <option>Linux</option>
+                                    <option>Chrome OS</option>
+                                    <option>Android</option>
+                                    <option>Other</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <div class="input-group">
-                <label>CPU</label>
-                <select id="cpu">
-                    <option>Intel Core i3</option>
-                    <option>Intel Core i5</option>
-                    <option>Intel Core i7</option>
-                    <option>AMD</option>
-                    <option>Intel Celeron</option>
-                    <option>Intel Pentium</option>
-                    <option>Other Intel</option>
-                </select>
-            </div>
+                <fieldset class="form-section">
+                    <legend>Storage</legend>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="ssd">SSD (GB)</label>
+                            <div class="select-wrap">
+                                <select id="ssd">
+                                    <option>0</option>
+                                    <option>8</option>
+                                    <option>16</option>
+                                    <option>32</option>
+                                    <option>64</option>
+                                    <option>128</option>
+                                    <option selected>256</option>
+                                    <option>512</option>
+                                    <option>1024</option>
+                                    <option>2048</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
 
-            <div class="input-group">
-                <label>GPU</label>
-                <select id="gpu">
-                    <option>Intel</option>
-                    <option>Nvidia</option>
-                    <option>AMD</option>
-                </select>
-            </div>
+                        <div class="input-group">
+                            <label for="hdd">HDD (GB)</label>
+                            <div class="select-wrap">
+                                <select id="hdd">
+                                    <option selected>0</option>
+                                    <option>128</option>
+                                    <option>256</option>
+                                    <option>500</option>
+                                    <option>512</option>
+                                    <option>1000</option>
+                                    <option>2000</option>
+                                </select>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <div class="input-group">
-                <label>Operating System</label>
-                <select id="os">
-                    <option>Windows</option>
-                    <option>Mac</option>
-                    <option>Linux</option>
-                    <option>Chrome OS</option>
-                    <option>Android</option>
-                    <option>Other</option>
-                </select>
-            </div>
+                <div class="form-action">
+                    <button type="button" class="predict-btn" id="predictBtn">
+                        <span class="btn-label">Estimate price</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+                    <p class="form-footnote">
+                        Estimates are based on historical laptop listings and are indicative only.
+                    </p>
+                </div>
+            </form>
+
+            <aside class="result-panel" id="resultPanel" aria-live="polite">
+                <div class="result-top">
+                    <span class="result-kicker">Estimated price</span>
+                    <span class="engine-pill">XGBoost</span>
+                </div>
+
+                <div class="price-wrap">
+                    <span class="currency" aria-hidden="true">₹</span>
+                    <span class="price" id="price">--</span>
+                </div>
+                <p class="price-note" id="priceNote">
+                    Enter your specs and run a prediction to see the estimated market value.
+                </p>
+
+                <div class="result-divider"></div>
+
+                <div class="config-summary">
+                    <span class="summary-label">Configuration</span>
+                    <div class="summary-chips" id="summaryChips">
+                        <span class="summary-empty">Nothing selected yet</span>
+                    </div>
+                </div>
+
+                <p class="model-note">
+                    XGBoost model with an R² of 0.893, trained on 1,303 laptop listings.
+                </p>
+            </aside>
 
         </div>
 
-        <button id="predictBtn">Predict Price</button>
+        <section class="rec-section" id="recSection" hidden>
+            <div class="rec-head">
+                <div>
+                    <h2>Similar laptops</h2>
+                    <p id="recSubtitle">Close matches from the catalogue, ordered by similarity.</p>
+                </div>
+                <span class="rec-count" id="recCount">4 matches</span>
+            </div>
+            <div class="rec-grid" id="recommendations"></div>
+        </section>
 
-        <div class="result">
+        <footer class="footer">
+            <span>Built with Flask, scikit-learn &amp; XGBoost.</span>
+            <span>Estimates only — not a retail quote.</span>
+        </footer>
 
-            <h2>Predicted Price</h2>
+    </main>
 
-            <h1 id="price">₹ --</h1>
-
-        </div>
-
-        <div id="recommendations">
-
-        </div>
-
+    <div class="toast" id="toast" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v4M12 16h.01"></path>
+        </svg>
+        <span id="toastText">Something went wrong.</span>
     </div>
 
-</div>
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 
 </html>
